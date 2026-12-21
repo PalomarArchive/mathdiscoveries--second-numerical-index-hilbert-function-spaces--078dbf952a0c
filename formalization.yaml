@@ -18,12 +18,12 @@ sources:
   - title: "Second Numerical Index of Hilbert-Valued Sequence, C(K, H), Bochner L_1, L_infty, and Dual Measure Spaces"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces"
+    id: "https://doi.org/10.5281/zenodo.25505085"
     type: paper
-    location: "https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces"
+    location: "https://doi.org/10.5281/zenodo.25505085"
     relationship: formalizes
     author_endorsement: participated
-    note: "Standalone formalization archive covering Claims CL-01 through CL-07 (32 compared declarations). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Standalone formalization archive covering Claims CL-01 through CL-07 (32 compared declarations). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces."
   - title: "On a second numerical index for Banach spaces"
     authors:
       - "Sun Kwang Kim"
