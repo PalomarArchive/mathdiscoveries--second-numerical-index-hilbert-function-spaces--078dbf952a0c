@@ -1,0 +1,689 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexHilbertFunctionSpaces.Ell2Real.eq_1",
+          "statement": "SecondNumericalIndexHilbertFunctionSpaces.Ell2Real = lp (fun (x : ℕ) => ℝ) 2"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.Ell2Real",
+      "type": "AddSubgroup (PreLp fun (x : ℕ) => ℝ)",
+      "value": "lp (fun (x : ℕ) => ℝ) 2"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.EssDisjFamily",
+      "type": "{Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → Set (Set Ω) → Prop",
+      "value": "fun {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ℱ : Set (Set Ω)) =>\n  (∀ B ∈ ℱ, MeasurableSet B ∧ 0 < μ B ∧ μ B < ⊤) ∧ ∀ A ∈ ℱ, ∀ B ∈ ℱ, A ≠ B → μ (A ∩ B) = 0",
+      "value_typed": "fun {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ℱ : Set (Set Ω)) =>\n  (∀ B ∈ ℱ, MeasurableSet B ∧ 0 < (μ : Set Ω → ENNReal) B ∧ (μ : Set Ω → ENNReal) B < ⊤) ∧\n    ∀ A ∈ ℱ, ∀ B ∈ ℱ, A ≠ B → (μ : Set Ω → ENNReal) (A ∩ B) = 0"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsBasicallyDisconnected",
+      "type": "(K : Type u_1) → [TopologicalSpace K] → Prop",
+      "value": "fun (K : Type u_1) [TopologicalSpace K] => ∀ (f : C(K, ℝ)), IsOpen (closure {t : K | 0 < f t})",
+      "value_typed": "fun (K : Type u_1) [TopologicalSpace K] => ∀ (f : C(K, ℝ)), IsOpen (closure {t : K | 0 < (f : K → ℝ) t})"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsCStarEmbedded",
+      "type": "{K : Type u_1} → [TopologicalSpace K] → Set K → Prop",
+      "value": "fun {K : Type u_1} [TopologicalSpace K] (U : Set K) =>\n  ∀ (b : C(↑U, ℝ)), (∃ (M : ℝ), ∀ (u : ↑U), |b u| ≤ M) → ∃ (B : C(K, ℝ)), ∀ (u : ↑U), B ↑u = b u",
+      "value_typed": "fun {K : Type u_1} [TopologicalSpace K] (U : Set K) =>\n  ∀ (b : C((↑U : Type u_1), ℝ)),\n    (∃ (M : ℝ), ∀ (u : (↑U : Type u_1)), |(b : (↑U : Type u_1) → ℝ) u| ≤ M) →\n      ∃ (B : C(K, ℝ)), ∀ (u : (↑U : Type u_1)), (B : K → ℝ) (↑u : K) = (b : (↑U : Type u_1) → ℝ) u"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsFSpace",
+      "type": "(K : Type u_1) → [TopologicalSpace K] → Prop",
+      "value": "fun (K : Type u_1) [TopologicalSpace K] =>\n  ∀ (f g : C(K, ℝ)),\n    Disjoint {t : K | 0 < f t} {t : K | 0 < g t} → Disjoint (closure {t : K | 0 < f t}) (closure {t : K | 0 < g t})",
+      "value_typed": "fun (K : Type u_1) [TopologicalSpace K] =>\n  ∀ (f g : C(K, ℝ)),\n    Disjoint {t : K | 0 < (f : K → ℝ) t} {t : K | 0 < (g : K → ℝ) t} →\n      Disjoint (closure {t : K | 0 < (f : K → ℝ) t}) (closure {t : K | 0 < (g : K → ℝ) t})"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsLinftySkewMultiplier",
+      "type": "{Ω : Type u_1} →\n  {H : Type u_2} →\n    [inst : MeasurableSpace Ω] →\n      [inst_1 : NormedAddCommGroup H] →\n        [inst_2 : InnerProductSpace ℝ H] →\n          (μ : MeasureTheory.Measure Ω) → (↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) → Prop",
+      "value": "fun {Ω : Type u_1} {H : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (μ : MeasureTheory.Measure Ω) (S : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) =>\n  ∃ (C : ℝ) (_ : 0 ≤ C) (L : Ω → H →L[ℝ] H),\n    MeasureTheory.StronglyMeasurable L ∧\n      (∀ (t : Ω), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L t) ∧ ‖L t‖ ≤ C) ∧\n        ∀ (f : ↥(MeasureTheory.Lp H ⊤ μ)), ↑↑(S f) =ᵐ[μ] fun (t : Ω) => (L t) (↑↑f t)",
+      "value_typed": "fun {Ω : Type u_1} {H : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (μ : MeasureTheory.Measure Ω) (S : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) =>\n  ∃ (C : ℝ) (_ : 0 ≤ C) (L : Ω → H →L[ℝ] H),\n    MeasureTheory.StronglyMeasurable L ∧\n      (∀ (t : Ω), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L t) ∧ ‖L t‖ ≤ C) ∧\n        ∀ (f : ↥(MeasureTheory.Lp H ⊤ μ)),\n          (↑(↑((S : ↥(MeasureTheory.Lp H ⊤ μ) → ↥(MeasureTheory.Lp H ⊤ μ)) f) : Ω →ₘ[μ] H) : Ω → H) =ᵐ[μ] fun (t : Ω) =>\n            (L t : H → H) ((↑(↑f : Ω →ₘ[μ] H) : Ω → H) t)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexHilbertFunctionSpaces.IsLocalSkewMultiplier.eq_1",
+          "statement": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] (μ : MeasureTheory.Measure Ω) (ℱ : Set (Set Ω)) (S : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), SecondNumericalIndexHilbertFunctionSpaces.IsLocalSkewMultiplier μ ℱ S = ∃ (C : ℝ) (_ : 0 ≤ C) (W : (↑ℱ : Type u_1) → Ω → H →L[ℝ] H), (∀ (B : (↑ℱ : Type u_1)) (t : Ω), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (W B t) ∧ ‖W B t‖ ≤ C) ∧ (∀ (B : (↑ℱ : Type u_1)) (u : H), MeasureTheory.AEStronglyMeasurable (fun (t : Ω) => (W B t : H → H) u) (μ.restrict (↑B : Set Ω))) ∧ ∀ (B : (↑ℱ : Type u_1)) (hB : MeasurableSet (↑B : Set Ω)) (f : ↥(MeasureTheory.Lp H 1 μ)), (S : ↥(MeasureTheory.Lp H 1 μ) → ↥(MeasureTheory.Lp H 1 μ)) (MeasureTheory.MemLp.toLp ((↑B : Set Ω).indicator (↑(↑f : Ω →ₘ[μ] H) : Ω → H)) ⋯) = MeasureTheory.MemLp.toLp ((↑B : Set Ω).indicator (↑(↑((S : ↥(MeasureTheory.Lp H 1 μ) → ↥(MeasureTheory.Lp H 1 μ)) f) : Ω →ₘ[μ] H) : Ω → H)) ⋯ ∧ (↑(↑(MeasureTheory.MemLp.toLp ((↑B : Set Ω).indicator (↑(↑((S : ↥(MeasureTheory.Lp H 1 μ) → ↥(MeasureTheory.Lp H 1 μ)) f) : Ω →ₘ[μ] H) : Ω → H)) ⋯) : Ω →ₘ[μ] H) : Ω → H) =ᵐ[μ] (↑B : Set Ω).indicator fun (t : Ω) => (W B t : H → H) ((↑(↑f : Ω →ₘ[μ] H) : Ω → H) t)"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsLocalSkewMultiplier",
+      "type": "{Ω : Type u_1} →\n  {H : Type u_2} →\n    [inst : MeasurableSpace Ω] →\n      [inst_1 : NormedAddCommGroup H] →\n        [inst_2 : InnerProductSpace ℝ H] →\n          (μ : MeasureTheory.Measure Ω) →\n            Set (Set Ω) → (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → Prop",
+      "value": "fun {Ω : Type u_1} {H : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (μ : MeasureTheory.Measure Ω) (ℱ : Set (Set Ω)) (S : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) =>\n  ∃ (C : ℝ) (_ : 0 ≤ C) (W : ↑ℱ → Ω → H →L[ℝ] H),\n    (∀ (B : ↑ℱ) (t : Ω), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (W B t) ∧ ‖W B t‖ ≤ C) ∧\n      (∀ (B : ↑ℱ) (u : H), MeasureTheory.AEStronglyMeasurable (fun (t : Ω) => (W B t) u) (μ.restrict ↑B)) ∧\n        ∀ (B : ↑ℱ) (hB : MeasurableSet ↑B) (f : ↥(MeasureTheory.Lp H 1 μ)),\n          S (MeasureTheory.MemLp.toLp ((↑B).indicator ↑↑f) ⋯) = MeasureTheory.MemLp.toLp ((↑B).indicator ↑↑(S f)) ⋯ ∧\n            ↑↑(MeasureTheory.MemLp.toLp ((↑B).indicator ↑↑(S f)) ⋯) =ᵐ[μ] (↑B).indicator fun (t : Ω) => (W B t) (↑↑f t)",
+      "value_typed": "fun {Ω : Type u_1} {H : Type u_2} [MeasurableSpace Ω] [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (μ : MeasureTheory.Measure Ω) (ℱ : Set (Set Ω)) (S : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) =>\n  ∃ (C : ℝ) (_ : 0 ≤ C) (W : (↑ℱ : Type u_1) → Ω → H →L[ℝ] H),\n    (∀ (B : (↑ℱ : Type u_1)) (t : Ω), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (W B t) ∧ ‖W B t‖ ≤ C) ∧\n      (∀ (B : (↑ℱ : Type u_1)) (u : H),\n          MeasureTheory.AEStronglyMeasurable (fun (t : Ω) => (W B t : H → H) u) (μ.restrict (↑B : Set Ω))) ∧\n        ∀ (B : (↑ℱ : Type u_1)) (hB : MeasurableSet (↑B : Set Ω)) (f : ↥(MeasureTheory.Lp H 1 μ)),\n          (S : ↥(MeasureTheory.Lp H 1 μ) → ↥(MeasureTheory.Lp H 1 μ))\n                (MeasureTheory.MemLp.toLp ((↑B : Set Ω).indicator (↑(↑f : Ω →ₘ[μ] H) : Ω → H)) ⋯) =\n              MeasureTheory.MemLp.toLp\n                ((↑B : Set Ω).indicator\n                  (↑(↑((S : ↥(MeasureTheory.Lp H 1 μ) → ↥(MeasureTheory.Lp H 1 μ)) f) : Ω →ₘ[μ] H) : Ω → H))\n                ⋯ ∧\n            (↑(↑(MeasureTheory.MemLp.toLp\n                        ((↑B : Set Ω).indicator\n                          (↑(↑((S : ↥(MeasureTheory.Lp H 1 μ) → ↥(MeasureTheory.Lp H 1 μ)) f) : Ω →ₘ[μ] H) : Ω → H))\n                        ⋯) :\n                    Ω →ₘ[μ] H) :\n                Ω → H) =ᵐ[μ]\n              (↑B : Set Ω).indicator fun (t : Ω) => (W B t : H → H) ((↑(↑f : Ω →ₘ[μ] H) : Ω → H) t)"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsMaxEssDisjFamily",
+      "type": "{Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → Set (Set Ω) → Prop",
+      "value": "fun {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ℱ : Set (Set Ω)) =>\n  SecondNumericalIndexHilbertFunctionSpaces.EssDisjFamily μ ℱ ∧\n    ∀ (S : Set Ω), MeasurableSet S → μ S < ⊤ → (∀ B ∈ ℱ, μ (S ∩ B) = 0) → μ S = 0",
+      "value_typed": "fun {Ω : Type u_1} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ℱ : Set (Set Ω)) =>\n  SecondNumericalIndexHilbertFunctionSpaces.EssDisjFamily μ ℱ ∧\n    ∀ (S : Set Ω),\n      MeasurableSet S →\n        (μ : Set Ω → ENNReal) S < ⊤ → (∀ B ∈ ℱ, (μ : Set Ω → ENNReal) (S ∩ B) = 0) → (μ : Set Ω → ENNReal) S = 0"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsNormingPair",
+      "type": "{X : Type u_1} → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → X → StrongDual ℝ X → Prop",
+      "value": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (x : X) (f : StrongDual ℝ X) => ‖x‖ = 1 ∧ ‖f‖ = 1 ∧ f x = 1",
+      "value_typed": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (x : X) (f : StrongDual ℝ X) =>\n  ‖x‖ = 1 ∧ ‖f‖ = 1 ∧ (f : X → ℝ) x = 1"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint",
+      "type": "{H : Type u_1} → [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℝ H] → (H →L[ℝ] H) → Prop",
+      "value": "fun {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (L : H →L[ℝ] H) =>\n  ∀ (u v : H), inner ℝ u (L v) = -inner ℝ (L u) v",
+      "value_typed": "fun {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (L : H →L[ℝ] H) =>\n  ∀ (u v : H), inner ℝ u ((L : H → H) v) = -inner ℝ ((L : H → H) u) v"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization",
+      "type": "Type u_1 → Type u_1",
+      "value": "fun (D : Type u_1) => Option D"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace.eq_1",
+          "statement": "∀ (Γ : Type u_1) (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : NormedSpace ℝ H], SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H = { carrier := {x : ↥(lp (fun (x : Γ) => H) ⊤) | Filter.Tendsto (fun (j : Γ) => (↑x : (i : Γ) → (fun (x : Γ) => H) i) j) Filter.cofinite (nhds 0)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace",
+      "type": "(Γ : Type u_1) →\n  (H : Type u_2) → [inst : NormedAddCommGroup H] → [inst_1 : NormedSpace ℝ H] → Submodule ℝ ↥(lp (fun (x : Γ) => H) ⊤)",
+      "value": "fun (Γ : Type u_1) (H : Type u_2) [NormedAddCommGroup H] [NormedSpace ℝ H] =>\n  { carrier := {x : ↥(lp (fun (x : Γ) => H) ⊤) | Filter.Tendsto (fun (j : Γ) => ↑x j) Filter.cofinite (nhds 0)},\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }",
+      "value_typed": "fun (Γ : Type u_1) (H : Type u_2) [NormedAddCommGroup H] [NormedSpace ℝ H] =>\n  {\n    carrier :=\n      {x : ↥(lp (fun (x : Γ) => H) ⊤) |\n        Filter.Tendsto (fun (j : Γ) => (↑x : (i : Γ) → (fun (x : Γ) => H) i) j) Filter.cofinite (nhds 0)},\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexHilbertFunctionSpaces.instTopologicalSpaceOnePointLindelofization.eq_1",
+          "statement": "∀ (D : Type u_1), SecondNumericalIndexHilbertFunctionSpaces.instTopologicalSpaceOnePointLindelofization D = { IsOpen := fun (U : Set (SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization D)) => none ∉ U ∨ Uᶜ.Countable, isOpen_univ := ⋯, isOpen_inter := ⋯, isOpen_sUnion := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.instTopologicalSpaceOnePointLindelofization",
+      "type": "(D : Type u_1) → TopologicalSpace (SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization D)",
+      "value": "fun (D : Type u_1) =>\n  {\n    IsOpen := fun (U : Set (SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization D)) =>\n      none ∉ U ∨ Uᶜ.Countable,\n    isOpen_univ := ⋯, isOpen_inter := ⋯, isOpen_sUnion := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.numericalRadius",
+      "type": "{X : Type u_1} → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → (X →L[ℝ] X) → ℝ",
+      "value": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (T : X →L[ℝ] X) =>\n  sSup\n    {a : ℝ |\n      ∃ (x : X) (f : StrongDual ℝ X), SecondNumericalIndexHilbertFunctionSpaces.IsNormingPair x f ∧ a = |f (T x)|}",
+      "value_typed": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (T : X →L[ℝ] X) =>\n  sSup\n    {a : ℝ |\n      ∃ (x : X) (f : StrongDual ℝ X),\n        SecondNumericalIndexHilbertFunctionSpaces.IsNormingPair x f ∧ a = |(f : X → ℝ) ((T : X → X) x)|}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexHilbertFunctionSpaces.quotientNorm.eq_1",
+          "statement": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (T : X →L[ℝ] X), SecondNumericalIndexHilbertFunctionSpaces.quotientNorm T = sInf {a : ℝ | ∃ (K : X →L[ℝ] X), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius K = 0 ∧ a = ‖T - K‖}"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.quotientNorm",
+      "type": "{X : Type u_1} → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → (X →L[ℝ] X) → ℝ",
+      "value": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (T : X →L[ℝ] X) =>\n  sInf {a : ℝ | ∃ (K : X →L[ℝ] X), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius K = 0 ∧ a = ‖T - K‖}"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex",
+      "type": "(X : Type u_2) → [inst : NormedAddCommGroup X] → [NormedSpace ℝ X] → ℝ",
+      "value": "fun (X : Type u_2) [NormedAddCommGroup X] [NormedSpace ℝ X] =>\n  sInf\n    {a : ℝ |\n      ∃ (T : X →L[ℝ] X),\n        SecondNumericalIndexHilbertFunctionSpaces.quotientNorm T = 1 ∧\n          a = SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_c0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_c0",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_ell1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_ell1",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_ellInf",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_ellInf",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_finite_K",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_finite_K",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_stoneCech",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl01_stoneCech",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_Linfty_sigmaFinite",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_Linfty_sigmaFinite",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_complex_Linfty",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_complex_Linfty",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_extremally_disconnected",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_extremally_disconnected",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_universal_upper",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl02_universal_upper",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl03_basically_disconnected_witness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl03_retraction_criterion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl03_stoneCech_nat_contrast",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl03_stoneCech_nat_contrast",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl03_zfc_witnesses_cubes_onePoint",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_exact_index",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_exact_index",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_projection_and_residual",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_projection_and_residual",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_upper_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_complex_L1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl04_complex_L1",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_dual_CKH_exact_index",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_dual_CKH_exact_index",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_gDelta",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_gDelta",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_retraction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_retraction",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_unit_interval_complex_separation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl05_unit_interval_complex_separation",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl06_infinite_dim_upper_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl07_c_l2_positivity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl07_c_l2_positivity",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl07_strict_breach",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.cl07_strict_breach",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.continuousMap_secondNumericalIndex_ge_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.nonIsolated_gDelta_gives_half",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.numericalRadius",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.quotientNorm",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl01_c0",
+      "statement": "∀ {Γ : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [DecidableEq Γ] [Nontrivial Γ], 2 ≤ Module.rank ℝ H → (∃ (P : (↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), ‖P T‖ ≤ ‖T‖) ∧ (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius (P T) = 0) ∧ (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 → P T = T) ∧ ∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), ‖T - P T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 ↔ ∃ (L : Γ → H →L[ℝ] H), (∃ (C : ℝ), ∀ (j : Γ), ‖L j‖ ≤ C) ∧ (∀ (j : Γ), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L j)) ∧ ∀ (x : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) (j : Γ), ↑↑(T x) j = (L j) (↑↑x j)) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) = √(243 / 343)",
+      "statement_sha256": "4f8ee87ed8d16a98f26c7afdf84167febab081e30ee0273097993635f0a59806",
+      "statement_typed": "∀ {Γ : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [DecidableEq Γ] [Nontrivial Γ], 2 ≤ Module.rank ℝ H → (∃ (P : (↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), ‖(P : (↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) → ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) T‖ ≤ ‖T‖) ∧ (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius ((P : (↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) → ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) T) = 0) ∧ (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 → (P : (↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) → ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) T = T) ∧ ∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), ‖T - (P : (↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) → ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ (∀ (T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) →L[ℝ] ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 ↔ ∃ (L : Γ → H →L[ℝ] H), (∃ (C : ℝ), ∀ (j : Γ), ‖L j‖ ≤ C) ∧ (∀ (j : Γ), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L j)) ∧ ∀ (x : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) (j : Γ), (↑(↑((T : ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) → ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H)) x) : ↥(lp (fun (x : Γ) => H) ⊤)) : (i : Γ) → (fun (x : Γ) => H) i) j = (L j : H → H) ((↑(↑x : ↥(lp (fun (x : Γ) => H) ⊤)) : (i : Γ) → (fun (x : Γ) => H) i) j)) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) = √(243 / 343)"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl01_ell1",
+      "statement": "∀ {Γ : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [DecidableEq Γ] [Nontrivial Γ], 2 ≤ Module.rank ℝ H → (∃ (P : (↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), ‖P U‖ ≤ ‖U‖) ∧ (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius (P U) = 0) ∧ (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U = 0 → P U = U) ∧ ∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), ‖U - P U‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U) ∧ (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U = 0 ↔ ∃ (L : Γ → H →L[ℝ] H), (∃ (C : ℝ), ∀ (j : Γ), ‖L j‖ ≤ C) ∧ (∀ (j : Γ), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L j)) ∧ ∀ (y : ↥(lp (fun (x : Γ) => H) 1)) (j : Γ), ↑(U y) j = (L j) (↑y j)) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(lp (fun (x : Γ) => H) 1) = √(243 / 343)",
+      "statement_sha256": "034c6a8ad34096208f9eb24fb7a49961947a9321807b8aef8c217d3d2bd89beb",
+      "statement_typed": "∀ {Γ : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [DecidableEq Γ] [Nontrivial Γ], 2 ≤ Module.rank ℝ H → (∃ (P : (↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), ‖(P : (↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) → ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) U‖ ≤ ‖U‖) ∧ (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius ((P : (↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) → ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) U) = 0) ∧ (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U = 0 → (P : (↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) → ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) U = U) ∧ ∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), ‖U - (P : (↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) → ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)) U‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U) ∧ (∀ (U : ↥(lp (fun (x : Γ) => H) 1) →L[ℝ] ↥(lp (fun (x : Γ) => H) 1)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U = 0 ↔ ∃ (L : Γ → H →L[ℝ] H), (∃ (C : ℝ), ∀ (j : Γ), ‖L j‖ ≤ C) ∧ (∀ (j : Γ), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L j)) ∧ ∀ (y : ↥(lp (fun (x : Γ) => H) 1)) (j : Γ), (↑((U : ↥(lp (fun (x : Γ) => H) 1) → ↥(lp (fun (x : Γ) => H) 1)) y) : (i : Γ) → (fun (x : Γ) => H) i) j = (L j : H → H) ((↑y : (i : Γ) → (fun (x : Γ) => H) i) j)) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(lp (fun (x : Γ) => H) 1) = √(243 / 343)"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl01_ellInf",
+      "statement": "∀ {Γ : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [DecidableEq Γ] [Nontrivial Γ], 2 ≤ Module.rank ℝ H → (∃ (P : (↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), ‖P T‖ ≤ ‖T‖) ∧ (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius (P T) = 0) ∧ (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 → P T = T) ∧ ∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), ‖T - P T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 ↔ ∃ (L : Γ → H →L[ℝ] H), (∃ (C : ℝ), ∀ (j : Γ), ‖L j‖ ≤ C) ∧ (∀ (j : Γ), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L j)) ∧ ∀ (x : ↥(lp (fun (x : Γ) => H) ⊤)) (j : Γ), ↑(T x) j = (L j) (↑x j)) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(lp (fun (x : Γ) => H) ⊤) = √(243 / 343)",
+      "statement_sha256": "64bbb75c7b93e9fb4f5225573910b64ef4891cee77f68805fe63de44250a76b2",
+      "statement_typed": "∀ {Γ : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [DecidableEq Γ] [Nontrivial Γ], 2 ≤ Module.rank ℝ H → (∃ (P : (↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), ‖(P : (↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) → ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) T‖ ≤ ‖T‖) ∧ (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius ((P : (↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) → ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) T) = 0) ∧ (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 → (P : (↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) → ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) T = T) ∧ ∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), ‖T - (P : (↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) → ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)) T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ (∀ (T : ↥(lp (fun (x : Γ) => H) ⊤) →L[ℝ] ↥(lp (fun (x : Γ) => H) ⊤)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 ↔ ∃ (L : Γ → H →L[ℝ] H), (∃ (C : ℝ), ∀ (j : Γ), ‖L j‖ ≤ C) ∧ (∀ (j : Γ), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L j)) ∧ ∀ (x : ↥(lp (fun (x : Γ) => H) ⊤)) (j : Γ), (↑((T : ↥(lp (fun (x : Γ) => H) ⊤) → ↥(lp (fun (x : Γ) => H) ⊤)) x) : (i : Γ) → (fun (x : Γ) => H) i) j = (L j : H → H) ((↑x : (i : Γ) → (fun (x : Γ) => H) i) j)) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(lp (fun (x : Γ) => H) ⊤) = √(243 / 343)"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl01_finite_K",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Finite K] [Nontrivial K] [inst_5 : NormedAddCommGroup H] [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H], 2 ≤ Module.rank ℝ H → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = √(243 / 343)",
+      "statement_sha256": "3112a89bd3d77c1a9892ce80760f00166f29a7b1c58a0230e3cd44dc728bc741"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl01_singleton",
+      "statement": "∀ {Γ : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [Unique Γ] [Nontrivial H], SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(lp (fun (x : Γ) => H) 1) = 1 ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace Γ H) = 1 ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(lp (fun (x : Γ) => H) ⊤) = 1",
+      "statement_sha256": "1dc617cb3aa6d4e0a96f8a02a0fe4730aebef827907b9de604d480511d17cbe9"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl01_stoneCech",
+      "statement": "∀ {Γ : Type u_1} {H : Type u_2} [inst : TopologicalSpace Γ] [DiscreteTopology Γ] [Nontrivial Γ] [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(StoneCech Γ, H) = √(243 / 343)",
+      "statement_sha256": "e7e9f5c32faf70d1e902d26baffc85caf37abc8fd30ced65280e07b41bbb64d0"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl02_Linfty_sigmaFinite",
+      "statement": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.SigmaFinite μ] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → 2 ≤ Module.rank ℝ ↥(MeasureTheory.Lp ℝ ⊤ μ) → (∃ (P : (↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), (∀ (T : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), ‖P T‖ ≤ ‖T‖) ∧ (∀ (T : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius (P T) = 0) ∧ (∀ (S : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 → P S = S) ∧ ∀ (T : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), ‖T - P T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(MeasureTheory.Lp H ⊤ μ) = √(243 / 343) ∧ ∀ (S : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 ↔ SecondNumericalIndexHilbertFunctionSpaces.IsLinftySkewMultiplier μ S",
+      "statement_sha256": "292ee7196dcaf0809a8cb5e09117be3c8f934b3ebc711c3011ad2c3fdedee530",
+      "statement_typed": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.SigmaFinite μ] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → 2 ≤ Module.rank ℝ ↥(MeasureTheory.Lp ℝ ⊤ μ) → (∃ (P : (↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), (∀ (T : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), ‖(P : (↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) → ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) T‖ ≤ ‖T‖) ∧ (∀ (T : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius ((P : (↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) → ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) T) = 0) ∧ (∀ (S : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 → (P : (↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) → ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) S = S) ∧ ∀ (T : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), ‖T - (P : (↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) → ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)) T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(MeasureTheory.Lp H ⊤ μ) = √(243 / 343) ∧ ∀ (S : ↥(MeasureTheory.Lp H ⊤ μ) →L[ℝ] ↥(MeasureTheory.Lp H ⊤ μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 ↔ SecondNumericalIndexHilbertFunctionSpaces.IsLinftySkewMultiplier μ S"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl02_complex_Linfty",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.SigmaFinite μ], 2 ≤ Module.rank ℝ ↥(MeasureTheory.Lp ℝ ⊤ μ) → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(MeasureTheory.Lp ℂ ⊤ μ) = √(243 / 343)",
+      "statement_sha256": "823b8352f8cc6d7ea5c572cd20a091d68598a87914f2022066feac38bb62c234"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl02_extremally_disconnected",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [inst_2 : T2Space K] [Nonempty K] [ExtremallyDisconnected K] [inst_5 : NormedAddCommGroup H] [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → (∃ (P : (C(K, H) →L[ℝ] C(K, H)) →L[ℝ] C(K, H) →L[ℝ] C(K, H)), (∀ (T : C(K, H) →L[ℝ] C(K, H)), ‖P T‖ ≤ ‖T‖) ∧ (∀ (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius (P T) = 0) ∧ (∀ (S : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 → P S = S) ∧ ∀ (T : C(K, H) →L[ℝ] C(K, H)), ‖T - P T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ (Nontrivial K → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = √(243 / 343))",
+      "statement_sha256": "1c278fe27459279ff87bc1f42e44e9fd23b7bb3519a1e8537fce43a9c496538e",
+      "statement_typed": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [inst_2 : T2Space K] [Nonempty K] [ExtremallyDisconnected K] [inst_5 : NormedAddCommGroup H] [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → (∃ (P : (C(K, H) →L[ℝ] C(K, H)) →L[ℝ] C(K, H) →L[ℝ] C(K, H)), (∀ (T : C(K, H) →L[ℝ] C(K, H)), ‖(P : (C(K, H) →L[ℝ] C(K, H)) → C(K, H) →L[ℝ] C(K, H)) T‖ ≤ ‖T‖) ∧ (∀ (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius ((P : (C(K, H) →L[ℝ] C(K, H)) → C(K, H) →L[ℝ] C(K, H)) T) = 0) ∧ (∀ (S : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 → (P : (C(K, H) →L[ℝ] C(K, H)) → C(K, H) →L[ℝ] C(K, H)) S = S) ∧ ∀ (T : C(K, H) →L[ℝ] C(K, H)), ‖T - (P : (C(K, H) →L[ℝ] C(K, H)) → C(K, H) →L[ℝ] C(K, H)) T‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T) ∧ (Nontrivial K → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = √(243 / 343))"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl02_universal_upper",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nontrivial K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H], 2 ≤ Module.rank ℝ H → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) ≤ √(243 / 343)",
+      "statement_sha256": "615691064fa904a3402f01961ce9411db9a02a98c5268e81dc6c685b5a2a8405"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl03_basically_disconnected_witness",
+      "statement": "∀ {D : Type u_1} {H : Type u_2} [Uncountable D] [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → SecondNumericalIndexHilbertFunctionSpaces.IsBasicallyDisconnected (StoneCech (SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization D)) ∧ SecondNumericalIndexHilbertFunctionSpaces.IsFSpace (StoneCech (SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization D)) ∧ (∀ (x : StoneCech (SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization D)), IsGδ {x} → IsOpen {x}) ∧ ¬SecondNumericalIndexHilbertFunctionSpaces.IsCStarEmbedded {stoneCechUnit none}ᶜ ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(StoneCech (SecondNumericalIndexHilbertFunctionSpaces.OnePointLindelofization D), H) = 1 / 2",
+      "statement_sha256": "99714dfb688a12c96569504940bcf1d76180734afa7e5ab267eccaeb9d768ddc"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl03_retraction_criterion",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nonempty K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → ∀ {F : Set K}, IsClosed F → ¬SecondNumericalIndexHilbertFunctionSpaces.IsCStarEmbedded Fᶜ → ((∃ (r : C(K, K)), (∀ (t : K), r t ∈ F) ∧ ∀ t ∈ F, r t = t) ∨ ∃ (E : C(K, H) →L[ℝ] C(K, H)), ‖E‖ ≤ 1 ∧ (∀ (x : C(K, H)), ∀ t ∈ F, (E x) t = x t) ∧ ∀ (x : C(K, H)) (v : H), (∀ t ∈ F, x t = v) → ∀ (t : K), (E x) t = v) → (∃ (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 1 ∧ SecondNumericalIndexHilbertFunctionSpaces.quotientNorm T = 2) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = 1 / 2",
+      "statement_sha256": "2e51e68e83fe768a006358ae8a363643c669a01043757464d42f11fca576170a",
+      "statement_typed": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nonempty K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → ∀ {F : Set K}, IsClosed F → ¬SecondNumericalIndexHilbertFunctionSpaces.IsCStarEmbedded Fᶜ → ((∃ (r : C(K, K)), (∀ (t : K), (r : K → K) t ∈ F) ∧ ∀ t ∈ F, (r : K → K) t = t) ∨ ∃ (E : C(K, H) →L[ℝ] C(K, H)), ‖E‖ ≤ 1 ∧ (∀ (x : C(K, H)), ∀ t ∈ F, ((E : C(K, H) → C(K, H)) x : K → H) t = (x : K → H) t) ∧ ∀ (x : C(K, H)) (v : H), (∀ t ∈ F, (x : K → H) t = v) → ∀ (t : K), ((E : C(K, H) → C(K, H)) x : K → H) t = v) → (∃ (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 1 ∧ SecondNumericalIndexHilbertFunctionSpaces.quotientNorm T = 2) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = 1 / 2"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl03_stoneCech_nat_contrast",
+      "statement": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → (∃ (q : C(StoneCech ℕ, OnePoint ℕ)), Function.Surjective ⇑q) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(StoneCech ℕ, H) = √(243 / 343) ∧ 1 / 2 < √(243 / 343)",
+      "statement_sha256": "889bcc5a0a2693ce0ee4180b65d9bdf4a641e8ec238f47ccbe7559146ab4e145",
+      "statement_typed": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → (∃ (q : C(StoneCech ℕ, OnePoint ℕ)), Function.Surjective (⇑q : StoneCech ℕ → OnePoint ℕ)) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(StoneCech ℕ, H) = √(243 / 343) ∧ 1 / 2 < √(243 / 343)"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl03_zfc_witnesses_cubes_onePoint",
+      "statement": "∀ {ι : Type u_1} {H : Type u_2} [Uncountable ι] [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → (∀ (x : ι → ↑(Set.Icc 0 1)), ¬IsGδ {x}) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(ι → ↑(Set.Icc 0 1), H) = 1 / 2 ∧ (∀ (x : ι → Bool), ¬IsGδ {x}) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(ι → Bool, H) = 1 / 2 ∧ ∀ [inst_4 : TopologicalSpace ι] [DiscreteTopology ι], (∀ (x : OnePoint ι), IsGδ {x} → IsOpen {x}) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(OnePoint ι, H) = 1 / 2",
+      "statement_sha256": "cd29f44b45e0cce80fee594e31e5e658f7ba598c9e98d509c94d708d70715cdf",
+      "statement_typed": "∀ {ι : Type u_1} {H : Type u_2} [Uncountable ι] [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → (∀ (x : ι → (↑(Set.Icc 0 1) : Type)), ¬IsGδ {x}) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(ι → (↑(Set.Icc 0 1) : Type), H) = 1 / 2 ∧ (∀ (x : ι → Bool), ¬IsGδ {x}) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(ι → Bool, H) = 1 / 2 ∧ ∀ [inst_4 : TopologicalSpace ι] [DiscreteTopology ι], (∀ (x : OnePoint ι), IsGδ {x} → IsOpen {x}) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(OnePoint ι, H) = 1 / 2"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_exact_index",
+      "statement": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H], 2 ≤ Module.rank ℝ H → 2 ≤ Module.rank ℝ ↥(MeasureTheory.Lp ℝ 1 μ) → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(MeasureTheory.Lp H 1 μ) = √(243 / 343)",
+      "statement_sha256": "25a958ed002300eceb49f0fe58b3938abf273bd4303598711f4546f8d4f9f3d2"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_projection_and_residual",
+      "statement": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H], 2 ≤ Module.rank ℝ H → ∃ (ℱ : Set (Set Ω)) (_ : SecondNumericalIndexHilbertFunctionSpaces.IsMaxEssDisjFamily μ ℱ) (P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), ‖P U‖ ≤ ‖U‖) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), SecondNumericalIndexHilbertFunctionSpaces.IsLocalSkewMultiplier μ ℱ (P U)) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius (P U) = 0) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), P (P U) = P U) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), ‖U - P U‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U) ∧ ∀ (S : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 ↔ SecondNumericalIndexHilbertFunctionSpaces.IsLocalSkewMultiplier μ ℱ S",
+      "statement_sha256": "f0b67ab8756e53d4dd8343dbd1c5eb569bf7e7a9394c85a694adc0c46c4bdbb6",
+      "statement_typed": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H], 2 ≤ Module.rank ℝ H → ∃ (ℱ : Set (Set Ω)) (_ : SecondNumericalIndexHilbertFunctionSpaces.IsMaxEssDisjFamily μ ℱ) (P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), ‖(P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) U‖ ≤ ‖U‖) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), SecondNumericalIndexHilbertFunctionSpaces.IsLocalSkewMultiplier μ ℱ ((P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) U)) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius ((P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) U) = 0) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), (P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) ((P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) U) = (P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) U) ∧ (∀ (U : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), ‖U - (P : (↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) → ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)) U‖ ≤ √(343 / 243) * SecondNumericalIndexHilbertFunctionSpaces.numericalRadius U) ∧ ∀ (S : ↥(MeasureTheory.Lp H 1 μ) →L[ℝ] ↥(MeasureTheory.Lp H 1 μ)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius S = 0 ↔ SecondNumericalIndexHilbertFunctionSpaces.IsLocalSkewMultiplier μ ℱ S"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_rank_one",
+      "statement": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] [CompleteSpace H] [Nontrivial H], Module.rank ℝ ↥(MeasureTheory.Lp ℝ 1 μ) = 1 → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(MeasureTheory.Lp H 1 μ) = 1",
+      "statement_sha256": "1a007ab7c112388708d47ca30ce288cbddf6ce22354a38682f0ea9efd2f70a31"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_upper_bound",
+      "statement": "∀ {Ω : Type u_1} {H : Type u_2} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] [CompleteSpace H], 2 ≤ Module.rank ℝ ↥(MeasureTheory.Lp ℝ 1 μ) → 2 ≤ Module.rank ℝ H → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(MeasureTheory.Lp H 1 μ) ≤ √(243 / 343)",
+      "statement_sha256": "e6d28c48402b269699b56ccc0be03dace4c4be162864c419d677f5e6cc382bb2"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl04_complex_L1",
+      "statement": "∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}, 2 ≤ Module.rank ℝ ↥(MeasureTheory.Lp ℝ 1 μ) → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex ↥(MeasureTheory.Lp ℂ 1 μ) = √(243 / 343)",
+      "statement_sha256": "a4adbe02620cb6969f7b87438fc9f0d0baa61176900ee85d8da8b74b235d491c"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl05_dual_CKH_exact_index",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nontrivial K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(K, H)) = √(243 / 343)",
+      "statement_sha256": "a857c8d34fdb3ed2d79da362440b3a3806364a65095ceea5d95ea15090c87ebb"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl05_dual_CKH_isometry",
+      "statement": "∀ {K : Type u} {H : Type v} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nontrivial K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → ∃ (Ω : Type u) (x : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω), Nonempty (StrongDual ℝ C(K, H) ≃ₗᵢ[ℝ] ↥(MeasureTheory.Lp H 1 μ)) ∧ 2 ≤ Module.rank ℝ ↥(MeasureTheory.Lp ℝ 1 μ)",
+      "statement_sha256": "a4c0d3644e40495952e02d55424f9f9cdcc9d98f799cc889dca74ae7da2a9c51"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_gDelta",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → ∀ {t₀ : K}, IsGδ {t₀} → ¬IsOpen {t₀} → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(K, H)) = √(243 / 343) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = 1 / 2 ∧ 3416 / 10000 < SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(K, H)) - SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H)",
+      "statement_sha256": "71aeee2820ab29366418cf0f5dfac14fb9ea57c828b8bef7a85e3edc32a9e273"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_retraction",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nonempty K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → ∀ {F : Set K}, IsClosed F → ¬SecondNumericalIndexHilbertFunctionSpaces.IsCStarEmbedded Fᶜ → ((∃ (r : C(K, K)), (∀ (t : K), r t ∈ F) ∧ ∀ t ∈ F, r t = t) ∨ ∃ (E : C(K, H) →L[ℝ] C(K, H)), ‖E‖ ≤ 1 ∧ (∀ (x : C(K, H)), ∀ t ∈ F, (E x) t = x t) ∧ ∀ (x : C(K, H)) (v : H), (∀ t ∈ F, x t = v) → ∀ (t : K), (E x) t = v) → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(K, H)) = √(243 / 343) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = 1 / 2 ∧ 3416 / 10000 < SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(K, H)) - SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H)",
+      "statement_sha256": "a077f2e5b51e73d427aec5fc6b9a434cf735323e36990c41b3e6ac300760ddea",
+      "statement_typed": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nonempty K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → ∀ {F : Set K}, IsClosed F → ¬SecondNumericalIndexHilbertFunctionSpaces.IsCStarEmbedded Fᶜ → ((∃ (r : C(K, K)), (∀ (t : K), (r : K → K) t ∈ F) ∧ ∀ t ∈ F, (r : K → K) t = t) ∨ ∃ (E : C(K, H) →L[ℝ] C(K, H)), ‖E‖ ≤ 1 ∧ (∀ (x : C(K, H)), ∀ t ∈ F, ((E : C(K, H) → C(K, H)) x : K → H) t = (x : K → H) t) ∧ ∀ (x : C(K, H)) (v : H), (∀ t ∈ F, (x : K → H) t = v) → ∀ (t : K), ((E : C(K, H) → C(K, H)) x : K → H) t = v) → SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(K, H)) = √(243 / 343) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = 1 / 2 ∧ 3416 / 10000 < SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(K, H)) - SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H)"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl05_unit_interval_complex_separation",
+      "statement": "SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(↑(Set.Icc 0 1), ℂ)) = √(243 / 343) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(↑(Set.Icc 0 1), ℂ) = 1 / 2 ∧ 3416 / 10000 < SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C(↑(Set.Icc 0 1), ℂ)) - SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(↑(Set.Icc 0 1), ℂ)",
+      "statement_sha256": "5d964c17bb8b22265ac578e3e85b111fe0b9436e5f080371efa3e53cdba4f1ca",
+      "statement_typed": "SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C((↑(Set.Icc 0 1) : Type), ℂ)) = √(243 / 343) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C((↑(Set.Icc 0 1) : Type), ℂ) = 1 / 2 ∧ 3416 / 10000 < SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex (StrongDual ℝ C((↑(Set.Icc 0 1) : Type), ℂ)) - SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C((↑(Set.Icc 0 1) : Type), ℂ)"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl06_infinite_dim_upper_half",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Infinite K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H], ¬FiniteDimensional ℝ H → (∃ (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 1 / 2 ∧ SecondNumericalIndexHilbertFunctionSpaces.quotientNorm T = 1 ∧ ‖T‖ = 1) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) ≤ 1 / 2",
+      "statement_sha256": "b8d921c5d907ae3709c42146f06698aae8bece21a5127cb420fc34eb3f886498"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl06_lie_algebra",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 ↔ ∃ (L : K → H →L[ℝ] H), (∃ (C : ℝ), ∀ (t : K), ‖L t‖ ≤ C) ∧ (∀ (y : H), Continuous fun (t : K) => (L t) y) ∧ (∀ (t : K), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L t)) ∧ ∀ (x : C(K, H)) (t : K), (T x) t = (L t) (x t)",
+      "statement_sha256": "901c23b5116f9074bd15534871aacee78f9b3892d78dab148b256226e8f3adfb",
+      "statement_typed": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 0 ↔ ∃ (L : K → H →L[ℝ] H), (∃ (C : ℝ), ∀ (t : K), ‖L t‖ ≤ C) ∧ (∀ (y : H), Continuous fun (t : K) => (L t : H → H) y) ∧ (∀ (t : K), SecondNumericalIndexHilbertFunctionSpaces.IsSkewAdjoint (L t)) ∧ ∀ (x : C(K, H)) (t : K), ((T : C(K, H) → C(K, H)) x : K → H) t = (L t : H → H) ((x : K → H) t)"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl07_c_l2_positivity",
+      "statement": "1 / (√(343 / 243) + √2 * (√(343 / 243) + 1)) ≤ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(OnePoint ℕ, ↥SecondNumericalIndexHilbertFunctionSpaces.Ell2Real) ∧ 2335 / 10000 < 1 / (√(343 / 243) + √2 * (√(343 / 243) + 1))",
+      "statement_sha256": "cdc184c19badb8c251022c5f99e8ef083d216a461fa6f20d65e581569668a930"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.cl07_strict_breach",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] {t₀ : K}, ¬IsOpen {t₀} → IsGδ {t₀} → ¬FiniteDimensional ℝ H → (∃ (T : C(K, H) →L[ℝ] C(K, H)), SecondNumericalIndexHilbertFunctionSpaces.numericalRadius T = 1 ∧ √2762 / 25 ≤ SecondNumericalIndexHilbertFunctionSpaces.quotientNorm T) ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) ≤ 25 / √2762 ∧ 25 / √2762 < 4757 / 10000 ∧ 25 / √2762 < 1 / 2",
+      "statement_sha256": "efd110b033a44c8bfaec2a3655c2f7d4c720f74d268f81ff600f839607cdb14b"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.continuousMap_secondNumericalIndex_ge_half",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [Nonempty K] [inst_4 : NormedAddCommGroup H] [inst_5 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H] [Nontrivial H], 1 / 2 ≤ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H)",
+      "statement_sha256": "2374e4ba5ad55f42c9fb9fb6a7e92b8df5a04b74148b3d26aebcdb41777f5e7d"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.isFSpace_no_nonIsolated_gDelta",
+      "statement": "∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [T2Space X], SecondNumericalIndexHilbertFunctionSpaces.IsFSpace X → ∀ (t₀ : X), IsGδ {t₀} → IsOpen {t₀}",
+      "statement_sha256": "ee37e51a13874696aef74422ebb5b15a8c09bd04b2b752db403f5cf30123c0a9"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.isFSpace_of_isBasicallyDisconnected",
+      "statement": "∀ {X : Type u_1} [inst : TopologicalSpace X], SecondNumericalIndexHilbertFunctionSpaces.IsBasicallyDisconnected X → SecondNumericalIndexHilbertFunctionSpaces.IsFSpace X",
+      "statement_sha256": "024a67dfa39e8bd99dd52169888e3bef1285ca5bdfbb43291e92c6c4fdd6f52e"
+    },
+    {
+      "name": "SecondNumericalIndexHilbertFunctionSpaces.nonIsolated_gDelta_gives_half",
+      "statement": "∀ {K : Type u_1} {H : Type u_2} [inst : TopologicalSpace K] [inst_1 : CompactSpace K] [T2Space K] [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] [CompleteSpace H] [FiniteDimensional ℝ H], 2 ≤ Module.rank ℝ H → ∀ {t₀ : K}, IsGδ {t₀} → ¬IsOpen {t₀} → ¬SecondNumericalIndexHilbertFunctionSpaces.IsCStarEmbedded {t₀}ᶜ ∧ SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex C(K, H) = 1 / 2",
+      "statement_sha256": "178e9018bb8f3aba5325a81a96d582b8af9ba27e9927626d1c65ef318bd49c47"
+    }
+  ]
+}

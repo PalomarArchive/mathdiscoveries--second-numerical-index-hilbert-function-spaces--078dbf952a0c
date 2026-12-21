@@ -1,0 +1,494 @@
+'SecondNumericalIndexHilbertFunctionSpaces.cl01_c0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl01_ellInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl01_ell1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl01_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl01_finite_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl01_stoneCech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl02_universal_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.continuousMap_secondNumericalIndex_ge_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl02_extremally_disconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl02_Linfty_sigmaFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl02_complex_Linfty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl03_retraction_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.nonIsolated_gDelta_gives_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl03_zfc_witnesses_cubes_onePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl03_stoneCech_nat_contrast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.isFSpace_of_isBasicallyDisconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.isFSpace_no_nonIsolated_gDelta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl03_basically_disconnected_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_projection_and_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl04_L1_exact_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl04_complex_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl05_dual_CKH_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl05_dual_CKH_exact_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_gDelta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl05_strict_dual_separation_retraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl05_unit_interval_complex_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl06_lie_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl06_infinite_dim_upper_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl07_strict_breach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.cl07_c_l2_positivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.norm_sum_bandProj_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.refineFin_refines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.refine_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.refine_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.refines_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.refines_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.sum_bandProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.FinMeasPartition.sum_norm_bandProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.Row.abs_support_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.Row.norm_bound_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.axial_cubic_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.axial_envelope_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.axial_objective_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.axial_parameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.axial_row_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.bessel_pair_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.hilbert_row_functional_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.hilbert_row_seminorm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.rank2Op_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.rank2Op_inner_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.rank2Op_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.rank2Op_quad_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.rank2Op_skew_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.scalar_rational_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.PlanarCore.sharp_const_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.absLp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.aeStronglyMeasurable_apply_of_sot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.ae_finset_sum_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_add_compl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_comp_bandProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_indicatorConst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_norm_add_compl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_norm_eq_setIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_of_measure_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bandProj_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bessel_finset_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.bisector_sym_skew_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.blockMulOp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.blockMulOp_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.blockMulOp_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.blockMulOp_norm_le_bandProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace_diag_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.c0SeqSubspace_single_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.constField_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.continuousMap_bump_state_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.continuousMap_pointwise_two_v_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.continuous_constField_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.dedekind_inf_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.dedekind_sup_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.ell1_column_state_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.ell1_norm_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.ell1_opNorm_le_of_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.ell1_summable_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.ellInfDiagOp_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.essDisj_finset_sum_bandProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.essDisj_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.evalInnerDual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.evalInnerDual_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.exists_disjoint_pos_fin_of_rank_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.exists_max_essDisjFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.exists_normingPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.exists_orthonormal_pair_of_rank_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.exists_orthonormal_seq_of_infinite_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.extendL1_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.extendL1_comp_restrictL1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.extendL1_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.extendL1_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.extendL1_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.inner_self_eq_zero_of_isSkewAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.inner_symPart_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.integrable_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.integrable_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.integral_eq_norm_of_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.isSkewAdjoint_iff_adjoint_eq_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.isSkewAdjoint_of_inner_self_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.isSkewAdjoint_skewPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.l1_finDim_projection_on_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.l1_localization_state_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.l1_opNorm_le_of_indicatorConst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.l1_partition_limit_ae_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.l1_positive_partition_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.l1_scalar_op_partition_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.l1_scalar_operator_pos_decomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.le_numericalRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.le_quotientNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.le_secondNumericalIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.le_secondNumericalIndex_of_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.localSkewOp_bandProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.localSkewOp_isLocalSkew' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.localSkewOp_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.lpTop_ae_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.lpTop_norm_le_of_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.maxEssDisj_countable_inter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.negPartLp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_constField_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_ell1DiagBlock_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_ell1DiagOp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_ell1InnerDual_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_ellInfDiagOp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_partComp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_skewPart_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_subSupDiagBlock_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.norm_subSupDiagOp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.normingPair_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_conjOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_ell1DiagOp_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_le_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_le_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_le_of_norm_id_add_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_le_of_norm_id_add_smul_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_le_quotientNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_localSkewOp_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_sotMulOp_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_subSupDiagOp_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.numericalRadius_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.partComp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.partComp_mono_refines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.partComp_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.posPartLp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.posPartLp_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.posPartLp_sub_negPartLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.quotientNorm_conjOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.quotientNorm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.quotientNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.quotientNorm_le_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.quotientNorm_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.quotientNorm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.restrictL1_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.restrictL1_comp_extendL1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.restrictL1_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.scalarMatrixEntry_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.scalarMatrixEntry_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.scalarMulL1_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.scalarMulL1_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.scalar_operator_pos_decomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex_hilbert_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex_le_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.secondNumericalIndex_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.sharp_const_sub_half_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.skewPart_eq_self_of_isSkewAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.sotMulOp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.subSupDiagOp_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.subSupDiagProj_residual_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.subSupSingle_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.subSup_secondNumericalIndex_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.sub_skewPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.symPart_add_skewPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.symPart_inner_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.symPart_opNorm_le_of_quad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexHilbertFunctionSpaces.tendsto_inner_orthonormal_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

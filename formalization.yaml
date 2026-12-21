@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Second Numerical Index of Hilbert-Valued Sequence, C(K, H), Bochner L_1, L_infty, and Dual Measure Spaces"
+  description: "For a nonzero real Banach space X, n'(X) is the infimum of numerical radius over distance to Z(X) (Kim, Lee, Martin, and Meri 2016). Extending doi:10.5281/zenodo.24748512 (c=sqrt(243/343)=9*sqrt(21)/49) and doi:10.5281/zenodo.25377688, this pure-kernel Lean 4 package checks 32 compared declarations (14 theorems, 7 propositions, 9 corollaries, 2 lemmas). It identifies Z(C(K,H)) as bounded SOT-continuous skew-symmetric multipliers for compact Hausdorff K and any real inner product space H (including incomplete H). For real Hilbert H (dim H>=2), n'=c with contractive projection onto Z for c_0, l_infty, l_1(Gamma,H) (|Gamma|>=2), finite K (|K|>=2), and arbitrary-measure L_1(mu,H) (separable H, Z=local skew multipliers on a maximal essentially disjoint collection; n'=c for dim L_1(mu,R)>=2); for 2<=dim H<infty, n'=c for extremally disconnected C(K,H) (|K|>=2), sigma-finite L_infty(mu,H) (dim L_infty(mu,R)>=2, Z=skew multipliers), and StrongDual R C(K,H) (|K|>=2; M(K,H) written), while a retraction criterion (ZFC cubes, alpha(kappa), beta L) yields n'=1/2 and dual gap >0.3416; for dim H=infty, n'(C(K,H))<=1/2 (infinite K), <0.4757 (non-isolated G_delta), and n'(c(l_2))>0.2335. Standard axioms, 0 sorry in proofs, 0 native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.FA", "math.GN"]
+  msc2020: ["46B04", "46B20", "46E15", "46E40", "47A12"]
+
+sources:
+  - title: "Second Numerical Index of Hilbert-Valued Sequence, C(K, H), Bochner L_1, L_infty, and Dual Measure Spaces"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces"
+    type: paper
+    location: "https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Standalone formalization archive covering Claims CL-01 through CL-07 (32 compared declarations). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On a second numerical index for Banach spaces"
+    authors:
+      - "Sun Kwang Kim"
+      - "Han Ju Lee"
+      - "Miguel Martín"
+      - "Javier Merí"
+    id: "https://arxiv.org/abs/1604.06198"
+    type: paper
+    location: "https://arxiv.org/abs/1604.06198"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1604.06198v1 and the authors' 22 July 2017 revision read in full (Zbl 1447.46011). Introduces n'(X) and poses Problems 10.4 (dual separation) and 10.6 (complex-realification spaces; renumbered 9.4 and 9.6 in the 2017 revision)."
+  - title: "The second numerical index of sums of a Hilbert space and a Banach space"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.24748512"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24748512"
+    relationship: adapts
+    author_endorsement: participated
+    note: "Prior unrefereed preprint (v3) establishing the sharp constant c = sqrt(243/343) for two-summand Hilbert sums H oplus_infty H and H oplus_1 H (covering |Gamma| = 2 for arbitrary dim H >= 2) via the planar inequality and Hilbert-row lemma; read in full, self-containedly re-proved, and extended here (no Lean theorems depend on external citations)."
+  - title: "The second numerical index of C(K, l_2^d) and its dual"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25377688"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25377688"
+    relationship: adapts
+    author_endorsement: participated
+    note: "Prior unrefereed preprint (v3) for H = l_2^d (d >= 2): headline/Lean results give Z(C(K, l_2^d)), n'(C(K, l_2^d)) >= 1/2, equality at non-isolated G_delta points, n'(l_1(Gamma, l_2^d)) >= 1/sqrt(2), and a negative answer to KLMM Problem 9.4 for countably infinite K; its closing section also includes a written conditional remark deducing n' = c for l_1(Gamma, l_2^d), countably infinite C(K, l_2^d)*, finite |K| >= 3, and c_0(l_2^d) from written Lemma 20 of doi:10.5281/zenodo.24748512, plus a written proof of Z(C(K, H)) for arbitrary real Hilbert H. Read in full; all results here are proved unconditionally and self-containedly."
+  - title: "Numerical index of vector-valued function spaces"
+    authors:
+      - "Miguel Martín"
+      - "Rafael Payá"
+    id: "https://doi.org/10.4064/sm-142-3-269-280"
+    type: paper
+    location: "https://www.ugr.es/~mmartins/Curriculum/Papers/2000-vector-Studia.pdf"
+    relationship: background
+    author_endorsement: n/a
+    note: "Studia Math. 142 (2000), no. 3, 269-280 (author open-access PDF read in full). Establishes stability of the classical numerical index n under c_0-, l_1-, and l_infty-sums (Proposition 1), C(K, X) (Theorem 5), and L_1(mu, X) (Theorem 8), contrasting with the behaviour of the second numerical index n'."
+  - title: "Classes of operators on vector valued integration spaces"
+    authors:
+      - "R. J. Fleming"
+      - "J. E. Jamison"
+    id: "https://doi.org/10.1017/S1446788700020152"
+    type: paper
+    location: "https://doi.org/10.1017/S1446788700020152"
+    relationship: background
+    author_endorsement: n/a
+    note: "The Cambridge primary PDF was read in full. Theorem (3.25), p. 133, identifies bounded Hermitian operators on complex Lp over a finite measure space with separable Hilbert fibre (1 ≤ p < ∞, p ≠ 2) as multipliers by essentially bounded self-adjoint fields, weakly measurable on each vector. The real L1 proof is independent."
+  - title: "Hermitian operators on C(X, E) and the Banach-Stone theorem"
+    authors:
+      - "Richard J. Fleming"
+      - "James E. Jamison"
+    id: "https://doi.org/10.1007/BF01214713"
+    type: paper
+    location: "https://gdz.sub.uni-goettingen.de/de/id/PPN266833020_0170"
+    relationship: background
+    author_endorsement: n/a
+    note: "Math. Z. 170 (1980), 77-84 (open-access GDZ scan read in full). Theorem 4 characterizes complex norm-hermitian operators on C(K, E) as pointwise hermitian multipliers."
+  - title: "On various types of density of numerical radius attaining operators"
+    authors:
+      - "Sheldon Dantas"
+      - "Sun Kwang Kim"
+      - "Han Ju Lee"
+      - "Martin Mazzitelli"
+    id: "https://arxiv.org/abs/2010.00280"
+    type: paper
+    location: "https://arxiv.org/abs/2010.00280"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related numerical-radius literature (arXiv:2010.00280v1) reviewed during prior-work screening."
+  - title: "On the compact operators case of the Bishop-Phelps-Bollobás property for numerical radius"
+    authors:
+      - "Domingo Garcia"
+      - "Manuel Maestre"
+      - "Miguel Martin"
+      - "Oscar Roldan"
+    id: "https://arxiv.org/abs/2102.10937"
+    type: paper
+    location: "https://arxiv.org/abs/2102.10937"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related numerical-radius literature (arXiv:2102.10937v1) reviewed during prior-work screening."
+  - title: "The Lie algebra of a Banach space"
+    authors:
+      - "Haskell P. Rosenthal"
+    id: "https://doi.org/10.1007/BFb0074702"
+    type: paper
+    location: "https://doi.org/10.1007/BFb0074702"
+    relationship: background
+    author_endorsement: n/a
+    note: "Springer Lecture Notes in Mathematics 1166 (1986), pp. 129-157. Foundational skew-Hermitian Lie algebra context reviewed via Google Scholar snippet during prior-work screening; paywalled Springer LNM full text unread; no result in this package depends on it."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25377688"
+    relationship: adapts
+    note: "Predecessor Lean 4 formalization by the same author for H = l_2^d (d >= 2), with overlapping Lean results for Z(C(K, l_2^d)), n'(C(K, l_2^d)) >= 1/2, equality 1/2 at non-isolated G_delta points, and a negative answer to KLMM Problem 9.4 for countably infinite K. This package does not import that repository; it proves all 32 compared theorems self-containedly and extends the scope to arbitrary real inner product / Hilbert H, sequence and Bochner L_1/L_infty spaces, ZFC non-G_delta witnesses, arbitrary compact Hausdorff duals, and infinite-dimensional strict breaches."
+  - id: "https://doi.org/10.5281/zenodo.24748512"
+    relationship: adapts
+    note: "Predecessor Lean 4 formalization by the same author establishing the sharp constant c = sqrt(243/343) for two-summand Hilbert sums H oplus_infty H and H oplus_1 H (|Gamma| = 2) via the planar inequality and Hilbert-row lemma. This package does not import that repository; both core lemmas are re-proved self-containedly and extended here."
+
+status:
+  scope: "Formalizes all seven claims CL-01 through CL-07 across 32 compared declarations (14 theorems, 7 propositions, 9 corollaries, 2 lemmas; 30 main claims marked is_main: true in SecondNumericalIndexHilbertFunctionSpaces/fidelity.json and 2 supporting lemmas: isFSpace_of_isBasicallyDisconnected, isFSpace_no_nonIsolated_gDelta) in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0): for arbitrary real Hilbert H (dim H >= 2), c_0/l_infty/l_1(Gamma, H) (|Gamma| >= 2; n' = 1 for |Gamma| = 1), finite Hausdorff K (|K| >= 2), universal upper bound n'(C(K, H)) <= c (|K| >= 2), and Bochner L_1 upper bound (dim L_1(mu, R) >= 2; n' = 1 when rank 1); for separable H (dim H >= 2), arbitrary positive-measure Bochner L_1(mu, H) (dim L_1(mu, R) >= 2) and L_1(mu, C)_R with contractive projection onto Z; for finite-dimensional H (2 <= dim H < infty), C(beta Gamma, H) (|Gamma| >= 2), lower bound n'(C(K, H)) >= 1/2, extremally disconnected C(K, H) (|K| >= 2, contractive projection), sigma-finite L_infty(mu, H) and L_infty(mu, C)_R (dim L_infty(mu, R) >= 2, contractive projection), retraction/extension criterion and ZFC witnesses ([0,1]^kappa, {0,1}^kappa, alpha(kappa), beta N surjection, basically disconnected F-space beta L), and isometric equivalence StrongDual R C(K, H) ~= L_1(mu, H) giving n'(StrongDual R C(K, H)) = c (|K| >= 2), together with strict dual separation > 0.3416 whenever K has a non-isolated G_delta point or satisfies the CL-03(1) retraction/extension criterion (whereas the gap vanishes for extremally disconnected K such as beta N; the classical tuple vector-measure space M(K, H) and dual projection transfer are proved in writing, not separately compared in Challenge.lean); for arbitrary real inner product H, exact Lie algebra Z(C(K, H)); and for dim H = infty, n'(C(K, H)) <= 1/2 (infinite K), <= 25/sqrt(2762) < 0.4757 (non-isolated G_delta point), and n'(c(l_2)) > 0.2335 (written isometric transfer to separable c(H) outside Challenge.lean). Zero sorry outside Challenge.lean's 32 specification placeholders, zero native_decide, standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems proved Claims CL-01 through CL-07, wrote the Lean 4 formalization, and performed automated statement-fidelity checks (specific AI model identities and versions are unrecorded in this manifest where models is empty); mechanical checking is performed locally by the Lean 4.35.0 kernel (lake build on Solution.lean and SecondNumericalIndexHilbertFunctionSpaces, Verify.lean axiom checks on 194 explicitly listed theorems and lemmas, Sanity.lean hypothesis-satisfiability and calibration checks, and local Challenge/Solution specification comparison), while Challenge.lean holds 32 intentional Palomar Comparator sorry placeholders; .github/workflows/palomar-preflight.yml configures a pre-submission GitHub Actions preflight check (triggered on push to main or manual dispatch), and independent Registry Palomar Comparator verification is configured separately via comparator.json to run after submission."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human maintainer built and operated the automated discovery and formalization pipeline; AI systems derived the proofs of CL-01 through CL-07, authored the standalone Lean 4 package, and performed automated statement-fidelity checks."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human maintainer (Tyler B. Hughes) defined scope, operated the workflow, and curated the release without manually authoring or refereeing proofs; autonomous AI systems handled mathematical discovery, Lean 4 formalization, and automated statement-fidelity checks (specific AI model identities and versions are unrecorded in this manifest where models is empty); the Lean 4.35.0 kernel performed local mechanical proof and axiom checking (with independent Palomar Comparator verification running in the Palomar submission pipeline after submission). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "CL-02(3) (cl02_Linfty_sigmaFinite, cl02_complex_Linfty) is formalized for all sigma-finite positive measure spaces (MeasureTheory.SigmaFinite mu) rather than non-sigma-finite localizable measures; CL-04 complex specialization (cl04_complex_L1) explicitly requires 2 <= Module.rank R (Omega ->_1[mu] R); CL-05 (cl05_dual_CKH_isometry, cl05_dual_CKH_exact_index) compares StrongDual R C(K, H) ~= L_1(mu, H) and its index directly (the tuple vector-measure space M(K, H) and dual projection transfer are proved in writing); CL-05 strict dual separation explicitly requires a non-isolated G_delta point or the CL-03(1) retraction/extension hypotheses (excluding StoneCech N); CL-07 positivity (cl07_c_l2_positivity) is compared for Ell2Real (isometric transfer to separable c(H) is a written remark)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity checks)"
+  notes: "An automated statement-fidelity assessment recorded in SecondNumericalIndexHilbertFunctionSpaces/fidelity.json maps and compares all 32 compared formal theorem statements against their informal mathematical statements, records the 30 canonical hypothesis-satisfiability witness references and 2 witness-inapplicable statements, and signs off all 49 flagged arithmetic and API sites. Locally, the Lean 4.35.0 kernel build and audit recorded in SecondNumericalIndexHilbertFunctionSpaces/receipt.json verify the SecondNumericalIndexHilbertFunctionSpaces library declarations, the mechanical specification comparison of all 32 theorem statements and all 16 specification definitions declared in Challenge.lean, the 30 affirmative/negative calibration tests (15 affirmative, 15 negative) and 30 hypothesis-satisfiability witnesses in SecondNumericalIndexHilbertFunctionSpaces/Sanity.lean, and all 194 Verify.lean axiom queries (32 compared theorems and 162 supporting lemmas/theorems) with zero sorry in the proved library (Solution.lean re-exports these library declarations, while Challenge.lean intentionally holds 32 Palomar Comparator sorry placeholders), zero native_decide, and standard axioms only; independent mechanical Palomar Comparator verification of Challenge.lean against Solution.lean is configured via comparator.json and runs separately in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SecondNumericalIndexHilbertFunctionSpaces"
+  theorems:
+    - name: "cl01_c0"
+      informal: "For |Gamma| >= 2 and real Hilbert H (dim H >= 2), c_0(Gamma, H) has exact Lie algebra Z, contractive projection P with ||T - P T|| <= sqrt(343/243) v(T), and n'(c_0(Gamma, H)) = sqrt(243/343)."
+    - name: "cl01_ellInf"
+      informal: "For |Gamma| >= 2 and real Hilbert H (dim H >= 2), l_infty(Gamma, H) has exact Lie algebra Z, contractive projection P with ||T - P T|| <= sqrt(343/243) v(T), and n'(l_infty(Gamma, H)) = sqrt(243/343)."
+    - name: "cl01_ell1"
+      informal: "For |Gamma| >= 2 and real Hilbert H (dim H >= 2), l_1(Gamma, H) has exact Lie algebra Z, contractive projection P with ||U - P U|| <= sqrt(343/243) v(U), and n'(l_1(Gamma, H)) = sqrt(243/343)."
+    - name: "cl01_singleton"
+      informal: "For |Gamma| = 1 and nonzero real Hilbert H, l_1(Gamma, H), c_0(Gamma, H), and l_infty(Gamma, H) all have second numerical index 1."
+    - name: "cl01_finite_K"
+      informal: "For every finite Hausdorff K with |K| >= 2 and real Hilbert H (dim H >= 2), n'(C(K, H)) = sqrt(243/343)."
+    - name: "cl01_stoneCech"
+      informal: "For every discrete Gamma with |Gamma| >= 2 and finite-dimensional real Hilbert H (dim H >= 2), n'(C(beta Gamma, H)) = sqrt(243/343)."
+    - name: "cl02_universal_upper"
+      informal: "For every compact Hausdorff K with |K| >= 2 and real Hilbert H (dim H >= 2), n'(C(K, H)) <= sqrt(243/343)."
+    - name: "continuousMap_secondNumericalIndex_ge_half"
+      informal: "For every nonempty compact Hausdorff K and nonzero finite-dimensional real Hilbert H, 1/2 <= n'(C(K, H))."
+    - name: "cl02_extremally_disconnected"
+      informal: "For nonempty extremally disconnected compact Hausdorff K and finite-dimensional real Hilbert H (dim H >= 2), there is a contractive projection onto Z(C(K, H)) with residual bound ||T - P T|| <= sqrt(343/243) v(T) (sharp when |K| >= 2), and n'(C(K, H)) = sqrt(243/343) when |K| >= 2."
+    - name: "cl02_Linfty_sigmaFinite"
+      informal: "For every sigma-finite positive measure mu with dim L_infty(mu, R) >= 2 and finite-dimensional real Hilbert H (dim H >= 2), L_infty(mu, H) has a contractive projection onto Z, n'(L_infty(mu, H)) = sqrt(243/343), and Z = IsLinftySkewMultiplier."
+    - name: "cl02_complex_Linfty"
+      informal: "For every sigma-finite positive measure mu with dim L_infty(mu, R) >= 2, n'(L_infty(mu, C)_R) = sqrt(243/343)."
+    - name: "cl03_retraction_criterion"
+      informal: "If closed F subset K has K \\ F not C*-embedded and admits either a continuous retraction onto F or a contractive real-linear operator E on C(K, H) fixing values on F and mapping every function constant (equal to v) on F to the constant function v on all of K, then for finite-dimensional H (dim H >= 2), n'(C(K, H)) = 1/2."
+    - name: "nonIsolated_gDelta_gives_half"
+      informal: "If compact Hausdorff K has a non-isolated G_delta point t_0, then K \\ {t_0} is not C*-embedded and n'(C(K, H)) = 1/2 for finite-dimensional H (dim H >= 2)."
+    - name: "cl03_zfc_witnesses_cubes_onePoint"
+      informal: "For every uncountable iota and finite-dimensional real Hilbert H (dim H >= 2), [0,1]^iota, {0,1}^iota, and OnePoint iota (discrete iota) have no non-isolated G_delta points yet satisfy n'(C(K, H)) = 1/2."
+    - name: "cl03_stoneCech_nat_contrast"
+      informal: "For finite-dimensional real Hilbert H (dim H >= 2), StoneCech N surjects continuously onto OnePoint N, n'(C(StoneCech N, H)) = sqrt(243/343), and 1/2 < sqrt(243/343)."
+    - name: "isFSpace_of_isBasicallyDisconnected"
+      informal: "For any topological space X, if every cozero set has open closure (IsBasicallyDisconnected X) then any two disjoint cozero sets have disjoint closures (IsFSpace X), which coincides with the standard F-space condition on compact Hausdorff spaces."
+    - name: "isFSpace_no_nonIsolated_gDelta"
+      informal: "In a compact Hausdorff F-space, every G_delta singleton is isolated."
+    - name: "cl03_basically_disconnected_witness"
+      informal: "For uncountable D and finite-dimensional H (dim H >= 2), beta L = StoneCech (OnePointLindelofization D) is basically disconnected and an F-space with no non-isolated G_delta points, yet beta L \\ {infty} is not C*-embedded and n'(C(beta L, H)) = 1/2."
+    - name: "cl04_L1_projection_and_residual"
+      informal: "For arbitrary positive measure mu and separable real Hilbert H (dim H >= 2), there exist a maximal pairwise essentially disjoint collection F of positive finite-measure sets and a contractive projection P onto Z(L_1(mu, H)) = IsLocalSkewMultiplier with ||U - P U|| <= sqrt(343/243) v(U)."
+    - name: "cl04_L1_upper_bound"
+      informal: "For arbitrary positive measure mu with dim L_1(mu, R) >= 2 and arbitrary real Hilbert H (dim H >= 2), n'(L_1(mu, H)) <= sqrt(243/343)."
+    - name: "cl04_L1_rank_one"
+      informal: "When dim L_1(mu, R) = 1 and H is a nonzero real Hilbert space, n'(L_1(mu, H)) = 1."
+    - name: "cl04_L1_exact_index"
+      informal: "For arbitrary positive measure mu with dim L_1(mu, R) >= 2 and separable real Hilbert H (dim H >= 2), n'(L_1(mu, H)) = sqrt(243/343)."
+    - name: "cl04_complex_L1"
+      informal: "For arbitrary positive measure mu with dim L_1(mu, R) >= 2, n'(L_1(mu, C)_R) = sqrt(243/343)."
+    - name: "cl05_dual_CKH_isometry"
+      informal: "For compact Hausdorff K (|K| >= 2) and finite-dimensional real Hilbert H (dim H >= 2), StrongDual R C(K, H) is linearly isometric to L_1(mu, H) for a positive measure mu with dim L_1(mu, R) >= 2."
+    - name: "cl05_dual_CKH_exact_index"
+      informal: "For compact Hausdorff K (|K| >= 2) and finite-dimensional real Hilbert H (dim H >= 2), n'(StrongDual R C(K, H)) = sqrt(243/343)."
+    - name: "cl05_strict_dual_separation_gDelta"
+      informal: "For compact Hausdorff K with a non-isolated G_delta point and finite-dimensional H (dim H >= 2), n'(C(K, H)*) = sqrt(243/343) > 1/2 = n'(C(K, H)) with gap > 0.3416."
+    - name: "cl05_strict_dual_separation_retraction"
+      informal: "For compact Hausdorff K satisfying the CL-03(1) retraction or contractive extension criterion (fixing values on F and mapping every function constant on F to the same constant function on all of K) and finite-dimensional H (dim H >= 2), n'(C(K, H)*) = sqrt(243/343) > 1/2 = n'(C(K, H)) with gap > 0.3416."
+    - name: "cl05_unit_interval_complex_separation"
+      informal: "For C([0, 1], C)_R, n'(C([0, 1], C)_R*) = sqrt(243/343) > 1/2 = n'(C([0, 1], C)_R) with gap > 0.3416."
+    - name: "cl06_lie_algebra"
+      informal: "For compact Hausdorff K and arbitrary real inner product space H, Z(C(K, H)) consists precisely of bounded SOT-continuous skew-adjoint multipliers."
+    - name: "cl06_infinite_dim_upper_half"
+      informal: "For infinite compact Hausdorff K and infinite-dimensional real inner product space H, there exists T with v(T) = 1/2 and ||T + Z|| = ||T|| = 1, so n'(C(K, H)) <= 1/2."
+    - name: "cl07_strict_breach"
+      informal: "For compact Hausdorff K with a non-isolated G_delta point and infinite-dimensional real inner product space H, there exists T with v(T) = 1 and ||T + Z|| >= sqrt(2762)/25, so n'(C(K, H)) <= 25/sqrt(2762) < 0.4757 < 1/2."
+    - name: "cl07_c_l2_positivity"
+      informal: "For c(l_2) = C(OnePoint N, Ell2Real), n'(c(l_2)) >= 1 / (sqrt(343/243) + sqrt(2) * (sqrt(343/243) + 1)) > 0.2335."

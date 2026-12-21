@@ -1,0 +1,85 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Second Numerical Index of Hilbert-Valued Sequence, C(K, H), Bochner L_1, L_infty, and Dual Measure Spaces",
+  "description": "For a nonzero real Banach space X, n'(X) is the infimum of numerical radius over distance to Z(X) (Kim, Lee, Martin, and Meri 2016). Extending doi:10.5281/zenodo.24748512 (c=sqrt(243/343)=9*sqrt(21)/49) and doi:10.5281/zenodo.25377688, this pure-kernel Lean 4 package checks 32 compared declarations (14 theorems, 7 propositions, 9 corollaries, 2 lemmas). It identifies Z(C(K,H)) as bounded SOT-continuous skew-symmetric multipliers for compact Hausdorff K and any real inner product space H (including incomplete H). For real Hilbert H (dim H>=2), n'=c with contractive projection onto Z for c_0, l_infty, l_1(Gamma,H) (|Gamma|>=2), finite K (|K|>=2), and arbitrary-measure L_1(mu,H) (separable H, Z=local skew multipliers on a maximal essentially disjoint collection; n'=c for dim L_1(mu,R)>=2); for 2<=dim H<infty, n'=c for extremally disconnected C(K,H) (|K|>=2), sigma-finite L_infty(mu,H) (dim L_infty(mu,R)>=2, Z=skew multipliers), and StrongDual R C(K,H) (|K|>=2; M(K,H) written), while a retraction criterion (ZFC cubes, alpha(kappa), beta L) yields n'=1/2 and dual gap >0.3416; for dim H=infty, n'(C(K,H))<=1/2 (infinite K), <0.4757 (non-isolated G_delta), and n'(c(l_2))>0.2335. Standard axioms, 0 sorry in proofs, 0 native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "functional analysis",
+    "math.FA",
+    "general topology",
+    "math.GN",
+    "second numerical index",
+    "Banach spaces",
+    "Bochner spaces",
+    "MSC 2020: 46B04",
+    "MSC 2020: 46B20",
+    "MSC 2020: 46E15",
+    "MSC 2020: 46E40",
+    "MSC 2020: 47A12",
+    "MSC 2020: 68V20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/second-numerical-index-hilbert-function-spaces",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1604.06198",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24748512",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25377688",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2010.00280",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2102.10937",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/sm-142-3-269-280",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01214713",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BFb0074702",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S1446788700020152",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}
